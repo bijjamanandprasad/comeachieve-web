@@ -9,6 +9,8 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "gsap": "^3.15.1",
@@ -21,8 +23,6 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
-    "@fontsource-variable/montserrat": "^5.3.1",
-    "@fontsource-variable/playfair-display": "^5.3.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",

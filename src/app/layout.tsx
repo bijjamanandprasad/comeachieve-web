@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/playfair-display";
-import "@fontsource-variable/montserrat";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist/wght-italic.css";
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/instrument-serif/400-italic.css";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { site } from "@/content/site";

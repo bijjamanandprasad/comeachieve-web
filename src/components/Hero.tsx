@@ -59,7 +59,7 @@ export function Hero() {
       <div className="relative mx-auto w-full max-w-7xl px-6 md:px-8">
         <div className="hero-copy relative z-10 max-w-xl pt-[34svh] lg:pt-0">
           <p className="hero-fade eyebrow mb-5">Upskilling for working engineers</p>
-          <h1 className="font-display text-[clamp(2.7rem,6.2vw,5.4rem)] leading-[1] font-medium tracking-[-0.02em]">
+          <h1 className="font-display text-[clamp(3rem,6.8vw,6rem)] leading-[0.98]">
             <span className="hero-line block overflow-hidden pb-1">
               <span className="block">From Skills</span>
             </span>
