@@ -42,8 +42,8 @@ export const journey = [
   { step: "Apply", line: "Step into your next role." },
 ];
 
-export { programs } from "./programs";
-export type { Program } from "./programs";
+export { programs, tracks, programsByTrack, statusLabel } from "./programs";
+export type { Program, Track } from "./programs";
 
 export const approach = [
   { title: "Live with experts", line: "Instructor-led evening and weekend sessions.", size: "lg" },

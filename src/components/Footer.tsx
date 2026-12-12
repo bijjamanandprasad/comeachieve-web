@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
-import { careerNote, contacts, programs, site } from "@/content/site";
+import Link from "next/link";
+import { careerNote, contacts, programs, site, tracks } from "@/content/site";
 
 export function Footer() {
   return (
@@ -16,10 +17,17 @@ export function Footer() {
         <div>
           <h3 className="eyebrow mb-5">Programs</h3>
           <ul className="space-y-3 text-sm">
-            {programs.map((p) => (
-              <li key={p.slug} className="flex items-center gap-2 text-fg/85">
-                {p.title}
-                {p.status === "soon" && <span className="rounded-full border border-line px-2 py-0.5 text-[0.62rem] tracking-wide text-muted uppercase">Soon</span>}
+            {programs.filter((p) => p.status === "open").map((p) => (
+              <li key={p.slug}>
+                <Link href={`/programs/${p.slug}/`} className="flex items-center gap-2 text-fg/85 transition hover:text-accent">
+                  {p.title}
+                  <span className="rounded-full border border-gold/40 px-2 py-0.5 text-[0.6rem] tracking-wide text-accent uppercase">Enrolling</span>
+                </Link>
+              </li>
+            ))}
+            {tracks.filter((t) => t.id !== "data").map((t) => (
+              <li key={t.id}>
+                <Link href="/#programs" className="text-fg/85 transition hover:text-accent">{t.title}</Link>
               </li>
             ))}
           </ul>

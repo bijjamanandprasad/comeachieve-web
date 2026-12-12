@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { openPrograms } from "@/content/programs";
+import { programs } from "@/content/programs";
 import { site } from "@/content/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -11,26 +11,26 @@ import { ProgramNav } from "@/components/program/ProgramNav";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return openPrograms.map((p) => ({ slug: p.slug }));
+  return programs.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const p = openPrograms.find((x) => x.slug === slug);
+  const p = programs.find((x) => x.slug === slug);
   if (!p) return {};
   return { title: `${p.title} | ${site.name}`, description: p.summary };
 }
 
 export default async function ProgramPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const program = openPrograms.find((p) => p.slug === slug);
-  if (!program?.detail) notFound();
+  const program = programs.find((p) => p.slug === slug);
+  if (!program) notFound();
   return (
     <>
-      <Header sub={<ProgramNav />} />
+      <Header sub={<ProgramNav schedule={!!program.detail.journey} />} />
       <main>
         <ProgramView program={program} />
-        <Enquire />
+        <Enquire program={program.title} />
       </main>
       <Footer />
     </>

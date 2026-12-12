@@ -1,7 +1,7 @@
 import { ContactChannels } from "./ContactChannels";
 import { ContactForm } from "./ContactForm";
 
-export function Enquire() {
+export function Enquire({ program }: { program?: string } = {}) {
   return (
     <section id="enquire" className="section relative px-3 md:px-6">
       {/* Always navy: a deliberate high-contrast moment in both themes */}
@@ -24,7 +24,7 @@ export function Enquire() {
           <div className="reveal rounded-3xl border border-line bg-white/[0.03] p-5 backdrop-blur-sm sm:p-8">
             <h3 className="font-display text-2xl">Request a callback</h3>
             <p className="mt-1 mb-6 text-sm text-muted">Takes under a minute.</p>
-            <ContactForm />
+            <ContactForm program={program} />
           </div>
         </div>
       </div>

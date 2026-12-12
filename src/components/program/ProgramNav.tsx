@@ -3,14 +3,15 @@
 import { useEffect, useState } from "react";
 import { useContact } from "../ContactContext";
 
-const links = [
+const allLinks = [
   { id: "curriculum", label: "Curriculum" },
   { id: "schedule", label: "Schedule" },
   { id: "support", label: "Career support" },
 ];
 
 /** In-page tabs, rendered as a second row inside the main navbar. */
-export function ProgramNav() {
+export function ProgramNav({ schedule = true }: { schedule?: boolean }) {
+  const links = schedule ? allLinks : allLinks.filter((l) => l.id !== "schedule");
   const [active, setActive] = useState("");
   const { openContact } = useContact();
   useEffect(() => {
@@ -20,7 +21,7 @@ export function ProgramNav() {
       if (el) io.observe(el);
     });
     return () => io.disconnect();
-  }, []);
+  }, [schedule]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="-mx-3 flex items-center gap-1 overflow-x-auto [scrollbar-width:none]">
         {links.map((l) => (
